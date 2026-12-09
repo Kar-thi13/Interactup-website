@@ -1,151 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InteractUp — Where Nervous Talkers Become National Leaders</title>
-<meta name="description" content="India's student-led leadership and public speaking movement. 5,000+ builders, 45+ institutions, 100% free.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Pan-India youth leadership, career & public speaking ecosystem. 6,000+ members across 45+ campuses. 100% free.">
+<meta property="og:title" content="InteractUp — Where Nervous Talkers Become National Leaders">
+<meta property="og:image" content="https://www.interactup.in/assets/images/logo.png">
+<link rel="icon" href="https://www.interactup.in/assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="progress"></div>
-<div id="cursor"></div>
-<canvas id="bg"></canvas>
+<canvas id="bg"></canvas><div class="aurora"><i></i><i></i><i></i></div><div id="glow"></div>
 
-<header id="nav">
-  <a href="#home" class="logo">INTERACT<span>UP</span></a>
-  <nav>
-    <a href="#about">About</a><a href="#booth">Speak Booth</a><a href="#gallery">Gallery</a><a href="#streak">Streaks</a>
-    <a href="#circle">Find Circle</a><a href="#committee">Core Committee</a><a href="#partners">Partners</a>
-  </nav>
-  <button id="theme" aria-label="Toggle theme">◐</button><a class="btn sm" href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">Join Free</a>
+<header id="top">
+  <button id="menuBtn" aria-label="Open menu">☰</button>
+  <a href="#home" class="brand"><img src="https://www.interactup.in/assets/images/logo.png" alt="" onerror="this.remove()">INTERACT<b>UP</b></a>
+  <div class="tools">
+    <button class="pill" data-modal="comps">🏆 Competitions</button>
+    <button class="pill" data-modal="login">Team Login</button>
+    <button id="theme" class="pill" aria-label="Toggle theme">🌙</button>
+    <a class="btn sm" href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">Join WhatsApp</a>
+  </div>
 </header>
+<aside id="drawer"><nav id="navList"></nav></aside><div id="scrim"></div>
+<button id="scrollIcon" aria-label="Scroll"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle id="sring" cx="24" cy="24" r="21"/></svg><span id="sarrow">↓</span></button>
 
+<main>
 <section id="home" class="hero">
-  <p class="tag">● 14+ ACTIVE INITIATIVES · 100% FREE</p>
-  <h1 id="heroTitle">You don't have to be great to start, but you have to start to be <em>great.</em></h1>
-  <p class="sub">India's youth leadership movement. Conquer stage fear, find your circle, and become a national voice.</p>
-  <div class="cta">
-    <a class="btn" href="#circle">Find Your Circle</a>
-    <a class="btn ghost" href="#booth">Try the 30s Challenge</a>
-  </div>
-  <div class="scroll">scroll ↓</div>
-</section>
-
-<div class="marquee"><div class="track">
-  <span>SPEAK FEARLESSLY</span><span>★</span><span>CONNECT AUTHENTICALLY</span><span>★</span><span>LEAD BOLDLY</span><span>★</span>
-  <span>SPEAK FEARLESSLY</span><span>★</span><span>CONNECT AUTHENTICALLY</span><span>★</span><span>LEAD BOLDLY</span><span>★</span>
-</div></div>
-
-<section class="stats reveal">
-  <div><b data-n="5000">0</b><small>+ Members</small></div>
-  <div><b data-n="45">0</b><small>+ Institutions</small></div>
-  <div><b data-n="400">0</b><small>+ Case Studies Solved</small></div>
-  <div><b data-n="300">0</b><small>+ Stage Fears Conquered</small></div>
-</section>
-
-<section id="about" class="wrap">
-  <h2 class="reveal">Three pillars. <span>One movement.</span></h2>
-  <div class="grid3">
-    <article class="card tilt reveal"><i>🤝</i><h3>Supportive Peer Network</h3><p>No card-swapping ego. Students, MBAs, CAs and creatives connect as genuine peers.</p></article>
-    <article class="card tilt reveal"><i>🎙️</i><h3>Fearless Expression</h3><p>Crush stage anxiety in weekly impromptu fluency batches.</p></article>
-    <article class="card tilt reveal"><i>🌱</i><h3>Wellness &amp; Real Bonds</h3><p>Curated circles where strangers become family.</p></article>
+  <p class="tag">PAN-INDIA ECOSYSTEM • 6,000+ MEMBERS • 45+ CAMPUSES</p>
+  <h1 id="heroTitle">YOU DON'T HAVE TO BE GREAT TO START, BUT YOU HAVE TO START TO BE <em>GREAT.</em></h1>
+  <p class="sub">A 100% free, inclusive community built for students across every discipline (Engineering, Medical, Law, Management, Commerce, Arts &amp; Sciences), alongside working professionals and founders across India to conquer stage fear, master real-world skills, execute live industry projects, and build lifelong connections.</p>
+  <div class="cta"><a class="btn" href="#matchmaker">Find Your Circle</a><a class="btn ghost" href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">Join Official WhatsApp</a><a class="btn ghost" href="https://www.linkedin.com/company/interactup/" target="_blank" rel="noopener">Follow on LinkedIn</a></div>
+  <div class="chips"><span>🎙️ <b>For Students</b> Free Clubs &amp; Debates</span><span>🏛️ <b>For Colleges</b> Campus Chapters</span><span>💼 <b>Live Projects</b> Pan-India Execution</span></div>
+  <div class="heroCards">
+    <div class="glass tilt"><h3>Do you want to make friends?</h3><p>Connect with genuine, supportive student builders.</p><b class="big" data-n="6000" data-s="+">0</b><small>Community Members</small></div>
+    <div class="glass tilt"><h3>Active Competitions</h3><p>Don't just watch. Jump in!</p><button class="btn sm" data-modal="comps">🌟 Our Impact · View All List</button></div>
   </div>
 </section>
 
-<section id="booth" class="wrap booth">
-  <h2 class="reveal">The 30-second <span>Speaker Booth</span></h2>
-  <p class="lead reveal">Real microphone. Live waveform. Live transcription. Instant diagnostic.</p>
-  <div class="panel reveal">
-    <div class="rec"><i id="dot"></i><span id="recTxt">MIC READY</span></div>
-    <div class="topic" id="topic">Press start to draw your impromptu topic…</div>
+<div class="marquee"><div class="track" id="marq"></div></div>
+
+<section class="wrap" id="promise">
+  <p class="kick reveal">OUR WORK PROMISE</p><h2 class="reveal">DEVELOPMENT &amp; <span>HAPPINESS</span></h2>
+  <p class="lead reveal">Dedicated pathways built to accelerate career readiness, real-world execution, and authentic growth for every member.</p>
+  <div class="grid3" id="promiseGrid"></div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section class="wrap" id="projects">
+  <p class="kick reveal">💼 LIVE PROJECTS &amp; REAL-WORLD EXECUTION · 🇮🇳 Pan-India Reach (45+ Cities)</p>
+  <h2 class="reveal">Hands-On Live Projects <span>Beyond Textbooks</span></h2>
+  <p class="lead reveal">Bridging academics and the real corporate world—our vetted pan-India cohorts of multidisciplinary student leaders across all branches execute structured on-ground assignments across Indian cities.</p>
+  <div class="glass feature reveal" id="feat"></div>
+  <p class="lead">Past &amp; Active Live Project Tracks — click any track to preview</p>
+  <div class="tracks" id="tracks"></div>
+  <div class="row"><button class="btn" data-modal="collab">Explore Live Project Collaborations →</button><a class="btn ghost" href="#committee">Meet National Committees</a></div>
+</section>
+
+<section class="wrap" id="initiatives">
+  <p class="kick reveal">13+ SPECIALIZED ECOSYSTEMS</p><h2 class="reveal">EVERYTHING UNDER <span>ONE ROOF</span></h2>
+  <p class="lead reveal">From conquering stage fear and financial valuation to live industry projects and global exchanges—every initiative is built for holistic growth.</p>
+  <div class="filters" id="initFilters"></div><div class="gallery init" id="initGrid"></div>
+</section>
+
+<section class="wrap" id="colleges">
+  <p class="kick reveal">College &amp; University Partnerships</p><h2 class="reveal">Launch an Official InteractUp <span>College Chapter</span> on Your Campus</h2>
+  <p class="lead reveal">Partner with our National Committees to bring verified campus visibility, student-support R&amp;D, live industry projects, curated internships, and international delegation pathways directly to students across every academic stream on your campus.</p>
+  <div class="row"><button class="btn" data-modal="collab">Open a College Collab</button><button class="btn ghost" data-modal="collab">Brand &amp; Audit Partnerships</button></div>
+  <h3 class="sub2">Benefits That You Cannot Ignore</h3>
+  <p class="lead">What partner colleges unlock for students across every discipline, plus ongoing opportunities disclosed directly to official chapters.</p>
+  <div class="car glass"><div id="carBody"></div><div class="carNav"><button id="cPrev" class="pill">←</button><span id="cCount">1 / 7</span><button id="cNext" class="pill">→</button></div></div>
+  <div class="row"><button class="btn" data-modal="collab">Request Partner Chapter Details</button></div>
+  <div class="glass connect"><div><b>Connect With InteractUp</b><br><small>Official community updates, live project announcements &amp; campus highlights.</small></div><div class="row"><a class="btn ghost sm" href="https://www.linkedin.com/company/interactup/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost sm" href="https://www.instagram.com/interactup/" target="_blank" rel="noopener">Instagram</a></div></div>
+</section>
+
+<section class="wrap" id="immersion">
+  <p class="kick reveal">🏛️ University Immersion Program · New Delhi Edition</p>
+  <h2 class="reveal">Experiential Learning: <span>Pedagogy, Market Sprints, Mind Games &amp; Cultural Immersion</span></h2>
+  <div class="grid4" id="immPillars"></div>
+  <h3 class="sub2">Core Competencies &amp; Technical Capabilities <small>Calibrated for Management, Engineering, Law &amp; Liberal Arts cohorts</small></h3>
+  <div class="comp" id="comp"></div>
+  <div class="imm2">
+    <div class="glass est"><p class="kick">06 — INSTITUTIONAL INVESTMENT</p><h3>Cohort Budget Estimator</h3><small>All-inclusive programmes starting from <b>₹3,000 per student per day</b>.</small>
+      <label>Cohort Size <b id="szV">20 students</b></label><input type="range" id="sz" min="10" max="200" step="5" value="20">
+      <label>Immersion Duration (Extendable) <b id="duV">2 days</b></label><input type="range" id="du" min="2" max="7" value="2"><div class="scale"><span>2 Days</span><span>4 Days</span><span>7 Days</span></div>
+      <div class="total"><small>Estimated programme investment</small><b id="tot">₹1,20,000</b></div>
+      <a class="btn" href="https://wa.me/918383848516?text=I%20want%20a%20University%20Immersion%20proposal" target="_blank" rel="noopener">Request Proposal</a></div>
+    <div class="glass"><h3>All-Inclusive Programme Coverage</h3><ul class="ticks" id="cover"></ul><a class="btn ghost" href="https://www.interactup.in/immersion.html" target="_blank" rel="noopener">↗ Open Full Page</a></div>
+  </div>
+</section>
+
+<section class="wrap booth" id="booth">
+  <p class="kick reveal">STAGE ANXIETY ANNIHILATOR</p><h2 class="reveal">THE 30-SECOND <span>SPEAKER BOOTH</span></h2>
+  <p class="lead reveal">Ditch the speech jitters. Click "Start Challenge", get a spontaneous Gen-Z topic, speak for 30 seconds, and get an instant confidence diagnostic scorecard.</p>
+  <div class="boothGrid"><ul class="ticks"><li><b>Real-Time Waveform:</b> Watch your vocal frequency paint neon visual waves.</li><li><b>Diagnostic Metrics:</b> Track your filler words, speed, and confidence level.</li></ul>
+  <div class="glass panel reveal">
+    <div class="rec"><i id="dot"></i><span id="recTxt">Microphone Ready</span></div>
+    <small class="mute">Your Impromptu Topic:</small>
+    <div class="topic" id="topic">Click "Start 30s Challenge" to generate challenge topic...</div>
     <div class="vis"><canvas id="wave" width="800" height="120"></canvas><b id="secs">30s</b></div>
-    <div class="live" id="live">🎙️ Live transcription appears here as you speak…</div>
+    <div class="live" id="live">🎙️ <b>LIVE SPEECH TRANSCRIPTION:</b> Listening for your speech... Start talking on your topic!</div>
     <div class="row"><button class="btn" id="startBtn">Start 30s Challenge</button><button class="btn ghost" id="stopBtn" hidden>Stop &amp; View Real Score</button></div>
-    <div class="diag" id="diag" hidden>
-      <h3>Your Up-skilling Diagnostic</h3>
-      <div class="dgrid">
-        <div><b id="d1">0%</b><small>Fluency</small></div><div><b id="d2">0%</b><small>Topic Relevance</small></div>
-        <div><b id="d3">0</b><small>Pace (WPM)</small></div><div><b id="d4">0</b><small>Filler Words</small></div>
-      </div>
-      <p class="cap" id="cap"></p>
-      <div class="row"><a class="btn" id="share" target="_blank" rel="noopener">Share on WhatsApp</a><button class="btn ghost" id="again">Try Again</button></div>
-    </div>
-  </div>
+    <div class="diag" id="diag" hidden><p class="kick">SPEECH COMPLETED!</p><h3>YOUR UP-SKILLING DIAGNOSTIC</h3>
+      <div class="dgrid"><div><b id="d1">--</b><small>Fluency Score</small></div><div><b id="d2">--</b><small>Topic Relevance</small></div><div><b id="d3">--</b><small>Pace (WPM)</small></div><div><b id="d4">--</b><small>Filler Words</small></div></div>
+      <p class="cap"><b>Captured Speech:</b><br><span id="cap">Ready to evaluate your impromptu delivery.</span></p>
+      <div class="row"><a class="btn" id="share" target="_blank" rel="noopener">Share on WhatsApp</a><button class="btn ghost" id="again">Try Again</button></div></div>
+  </div></div>
 </section>
 
-<section id="gallery" class="wrap">
-  <h2 class="reveal">Live <span>Experience Gallery</span></h2>
-  <div class="filters reveal" id="filters"></div>
-  <div class="gallery" id="gal"></div>
+<section class="wrap" id="gallery">
+  <p class="kick reveal">COMMUNITY LIVE ARCHIVE</p><h2 class="reveal">THE LIVE <span>EXPERIENCE GALLERY</span></h2>
+  <p class="lead reveal">Real-life glimpses of our masterclasses, mock presses, debate battles, and offline networking chapters.</p>
+  <div class="filters" id="galFilters"></div><div class="gallery" id="gal"></div>
 </section>
-<div class="lightbox" id="lb"><div class="lbc" id="lbc"></div></div>
+<div class="lightbox" id="lb"><div id="lbc"></div></div>
 
-<section id="streak" class="wrap">
-  <h2 class="reveal">Certificate <span>Streak Ladder</span></h2>
-  <p class="lead reveal">Losing never resets your rank. Every win unlocks a verified certificate.</p>
-  <div class="panel reveal">
-    <div class="ladder" id="ladder"></div>
+<section class="wrap" id="streak">
+  <p class="kick reveal">STREAK REWARDS LADDER</p><h2 class="reveal">CERTIFICATE <span>STREAK SYSTEM</span></h2>
+  <p class="lead reveal">Consistent winning requires extreme discipline. Win soft-skill competitions, fluency debates, and active showcases to move up the ladder and claim secure, verified achievement certificates.</p>
+  <div class="two"><div><ul class="ticks"><li><b>Pauses on Loss:</b> Losing does NOT reset your rank! Your level is saved.</li><li><b>Resume Journey:</b> Your next victory picks up exactly where your streak paused.</li><li><b>LinkedIn Verification:</b> Every certificate includes a secure database verification ID for resumes and job applications.</li></ul><img class="badge" src="https://www.interactup.in/assets/images/badge.png" alt="InteractUp Gold Badge" onerror="this.outerHTML='<div class=badge>🏅</div>'"></div>
+  <div class="glass panel reveal"><h3>Streak Simulator</h3><div class="ladder" id="ladder"></div>
+    <div class="meta"><span>Current Level: <b id="lvl">Newcomer</b></span><span>Win Streak: <b id="wins">0</b></span></div>
     <div class="row"><button class="btn" id="win">Win Match</button><button class="btn ghost" id="lose">Lose Match</button><button class="btn ghost" id="reset">Reset</button></div>
-    <p class="feed" id="feed">Win a match to climb. A loss only pauses your streak.</p>
-  </div>
+    <p class="feed"><b>Simulation Feed</b><br><span id="feed">Welcome to the InteractUp Streak Simulator! Win or lose matches to view our locked progress system in action.</span></p></div></div>
 </section>
 
-<section id="circle" class="wrap">
-  <h2 class="reveal">Find your <span>perfect circle</span></h2>
-  <div class="panel quiz reveal" id="quiz"></div>
+<section class="wrap" id="linkedin">
+  <p class="kick reveal">in</p><h2 class="reveal">VIRAL LINKEDIN <span>PORTFOLIO BUILDER</span></h2>
+  <p class="lead reveal">Convert your upskilling streaks and weekly casing wins into highly engaging personal branding content instantly.</p>
+  <div class="two"><div class="glass panel lk reveal"><label>Select Your Accomplishment</label><select id="lkType"><option>Completed weekly Fluency Debate Session</option><option>Unlocked verified Streak Rewards Certificate</option><option>Solved a corporate case study casing challenge</option><option>Shared a wellness milestone in Connect Circle</option><option>Pitched a co-created startup idea at Hub</option></select>
+    <label>Describe Your Win in 1 Sentence</label><input id="lkWin" placeholder="e.g. I finally spoke for 2 minutes without notes"><button class="btn" id="lkGo">Generate Copywriter Post</button></div>
+  <div class="glass panel lk reveal"><div class="who"><i>IB</i><div><b>InteractUp Student Builder</b><small>Upskilling in Soft Skills &amp; Impromptu Debating</small></div></div><pre class="post" id="post">Click "Generate" to format your custom personal branding post...</pre><button class="btn ghost" id="lkCopy">Copy Post Content</button></div></div>
 </section>
 
-<section id="linkedin" class="wrap">
-  <h2 class="reveal">Viral <span>LinkedIn Post Builder</span></h2>
-  <div class="panel reveal lk">
-    <select id="lkType"><option>Completed a weekly Fluency Debate</option><option>Unlocked a Streak Rewards Certificate</option><option>Solved a corporate casing challenge</option><option>Pitched a startup idea at the Hub</option></select>
-    <input id="lkWin" placeholder="Describe your win in one sentence">
-    <button class="btn" id="lkGo">Generate Post</button>
-    <pre class="post" id="post">Your personal-branding post appears here…</pre>
-    <button class="btn ghost" id="lkCopy">Copy Post</button>
-  </div>
+<section class="wrap" id="matchmaker"><h2 class="reveal">FIND YOUR <span>PERFECT CIRCLE</span></h2>
+  <p class="lead reveal">Answer 3 brief questions to determine which InteractUp initiatives suit your immediate goals.</p><div class="glass panel quiz reveal" id="quiz"></div></section>
+
+<section class="wrap" id="announcements">
+  <p class="kick reveal">LIVE HUB CONSOLE</p><h2 class="reveal">ANNOUNCEMENTS &amp; <span>NEWSLETTERS</span></h2>
+  <p class="lead reveal">Stay updated with live community milestones, debate schedules, and open workshop slots.</p><div class="grid3" id="news"></div></section>
+
+<section class="wrap" id="committee">
+  <p class="kick reveal">LEADERSHIP &amp; GOVERNANCE</p><h2 class="reveal">NATIONAL CORE <span>COMMITTEE MEMBERS</span></h2>
+  <p class="lead reveal">Recognizing our dedicated student and alumni leadership who steered InteractUp across diverse operational tenures.</p>
+  <div class="glass feature reveal"><div><span class="big2">🏛️</span><h3>National Core Committee Directory</h3><p>Recognizing dedicated student leadership and alumni who steered InteractUp across diverse operational tenures.</p><p class="mute"><b>Tenure Rosters &amp; Profiles Under Curation</b></p>
+  <div class="row"><a class="btn" href="#vault">💎 Benefits of National Core Committee Member →</a><button class="btn ghost" data-modal="team">👁️ See All</button></div></div></div>
+  <div class="glass team reveal"><p class="kick">MEET THE TEAM</p><h3>NATIONAL CORE COMMITTEE MEMBERS</h3><p>Meet the people who make it happen — members united by a shared purpose of empowering individuals, nurturing talent, and creating opportunities for growth.</p><a class="lnk" href="https://www.instagram.com/interactup/" target="_blank" rel="noopener">@INTERACTUP ↗</a></div>
+  <div id="vault"><p class="kick">💎 CAREER VAULT &amp; ANNUAL COMMUNITY ENDOWMENT</p><h2>Benefits of National <span>Core Committee</span> Member</h2>
+  <p class="lead">If you are a member of National Core Committee and are volunteering for the NGO, you will get following benefits.</p><div class="grid3" id="priv"></div>
+  <div class="row"><button class="btn" data-modal="volunteer">🤝 Want to volunteer for NGO &amp; become Core Committee Member →</button><button class="btn ghost" data-modal="policy">⚖️ Accountability Policy</button></div></div>
 </section>
 
-<section id="news" class="wrap">
-  <h2 class="reveal">Announcements &amp; <span>Launchpad</span></h2>
-  <div class="grid3">
-    <article class="card tilt reveal"><small class="chip">Slots open</small><h3>Fluency Chapters: Mon/Wed</h3><p>2 remaining slots, batches capped at 4 people.</p></article>
-    <article class="card tilt reveal"><small class="chip">Community</small><h3>Bangalore Chapter Mixer</h3><p>Offline meetup for CA, MBA and tech builders next weekend.</p></article>
-    <article class="card tilt reveal"><small class="chip">Milestone</small><h3>5,000 Builders Strong</h3><p>400+ casing outlines solved, 300+ stage fears conquered.</p></article>
-    <article class="card tilt reveal"><i>🚀</i><h3>Startup Launchpad</h3><p>Test your MVP, find a co-founder, pitch in weekend showcases.</p><a class="lnk" href="https://forms.gle/HYiU5XBBmQqhFTzx6" target="_blank" rel="noopener">Submit pitch →</a></article>
-    <article class="card tilt reveal"><i>🧠</i><h3>Mind Nutrients</h3><p>Groups of 6-7 learn a framework and teach it in 10 minutes. Invite-only.</p><a class="lnk" href="https://forms.gle/HPDf9FKAobU9k91t7" target="_blank" rel="noopener">Apply →</a></article>
-    <article class="card tilt reveal"><i>🏛️</i><h3>University Immersion</h3><p>New Delhi edition: market sprints, mind games and cultural immersion.</p><a class="lnk" href="https://www.interactup.in/immersion.html" target="_blank" rel="noopener">Explore →</a></article>
-  </div>
-</section>
+<section class="wrap" id="startup"><p class="kick reveal">BUILDERS LAUNCHPAD</p><h2 class="reveal">STARTUP <span>LAUNCHPAD</span></h2>
+  <p class="lead reveal">Turn theories into real execution. Co-create early-stage products and track operational checklists.</p>
+  <div class="two"><div class="glass panel left reveal"><h3>Startup Check-in Guidelines</h3><p>Our weekly peer checking session focuses on getting early feedback, resolving launch roadblocks, and building minimum viable products. Zero transactional card-swapping. Just peer ownership.</p><ul class="ticks"><li><b>MVP Testing:</b> Launch a functional, simple mockup of your business to the community.</li><li><b>Co-Founder Matchmaking:</b> Interconnect with peers across engineering, medicine, law, design, and business who complement your operating qualities.</li><li><b>Venture Pitching:</b> Share outlines and pitch files inside safe weekend showcases.</li></ul></div>
+  <div class="glass panel left reveal"><h3>Co-Founder Matching Portal</h3><p>Submit your startup idea outline and list what operational skills you are seeking. Our system matches you directly with compatible builder profiles.</p><a class="btn" href="https://forms.gle/HYiU5XBBmQqhFTzx6" target="_blank" rel="noopener">Submit Pitch Deck</a></div></div></section>
 
-<section id="committee" class="wrap">
-  <h2 class="reveal">National <span>Core Committee</span></h2>
-  <p class="lead reveal">Volunteer for the NGO and unlock executive privileges.</p>
-  <div class="grid3">
-    <article class="card tilt reveal"><i>📄</i><h3>Executive Offer Letter</h3><p>Official appointment on formal stationery.</p></article>
-    <article class="card tilt reveal"><i>🖋️</i><h3>Letter of Recommendation</h3><p>Signed by Founders for admissions and grants.</p></article>
-    <article class="card tilt reveal"><i>🌐</i><h3>Alum Guild</h3><p>Lifetime access to mentors and alumni mixers.</p></article>
-  </div>
-  <a class="btn" href="https://wa.me/918383848516?text=I%20want%20to%20volunteer%20for%20the%20NGO" target="_blank" rel="noopener">Become a Core Member →</a>
-</section>
+<section class="wrap" id="nutrients"><p class="kick reveal">PEER INTELLECTUAL HUB</p><h2 class="reveal">MIND <span>NUTRIENTS</span></h2>
+  <p class="lead reveal">Weekly peer-learning batches where members across every discipline take turns teaching practical modern frameworks.</p>
+  <div class="two"><div class="glass panel left reveal"><h3>How Mind Nutrients Operates</h3><p>Every week, groups of 6-7 student builders pick complex modern topics (AI workflows, policy &amp; law, healthcare/tech systems, strategy, valuation) to study independently and then teach in 10 minutes.</p><ul class="ticks"><li>💡 Refines rapid thought structuring under strict timers.</li><li>💡 Accelerates upskilling by teaching others what you learn.</li><li>💡 Builds lasting, zero-jealousy professional networks.</li></ul></div>
+  <div class="glass panel left reveal"><h3>Apply to Invite-Only Circle</h3><p>To preserve high-quality sharing Batches are strictly invite-only. Apply to the weekend active showcase to secure your invitation badge.</p><a class="btn" href="https://forms.gle/HPDf9FKAobU9k91t7" target="_blank" rel="noopener">Apply for Invite Allocation</a></div></div></section>
 
-<section id="partners" class="wrap">
-  <h2 class="reveal">Built for <span>everyone</span></h2>
-  <div class="grid3">
-    <article class="card tilt reveal"><i>🎓</i><h3>Students</h3><p>Compete, learn, and build a network that lasts.</p></article>
-    <article class="card tilt reveal"><i>🏛️</i><h3>Colleges</h3><p>Host immersion programs and bring national stages to campus.</p></article>
-    <article class="card tilt reveal"><i>🚀</i><h3>Brands</h3><p>Reach 5,000+ ambitious youth through meaningful partnerships.</p></article>
-  </div>
-</section>
+<section class="wrap" id="impact"><p class="kick reveal">INSTITUTIONAL IMPACT &amp; BRAND REPORT</p><h2 class="reveal">InteractUp National <span>Impact &amp; Brand Legacy</span></h2>
+  <p class="lead reveal">Pan-India Ecosystem Across 6,000+ Members &amp; 45+ Campuses — Audited Execution, Leadership &amp; Industry Collaboration</p></section>
 
-<footer>
-  <h2>Ready to <span>speak up?</span></h2>
-  <a class="btn" href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">Join Official WhatsApp</a>
-  <p>© 2026 InteractUp Community · Created for students and builders</p>
-</footer>
+<section class="wrap" id="portal"><h2 class="reveal">CENTRALIZED <span>APPLICATION PORTAL</span></h2>
+  <p class="lead reveal">Access open registration forms and contact community admins directly. All student matches are completely free.</p><div class="grid3" id="portalGrid"></div></section>
+</main>
+
+<footer><div class="fgrid"><div><h3>INTERACTUP</h3><p>A global community of student builders and creative minds, upskilling, networking, and growing beyond limits.</p></div>
+  <div><h4>Quick Navigation</h4><a href="#promise">About</a><a href="#initiatives">Initiatives</a><a href="#streak">Streak Ladder</a><a href="#matchmaker">Find Your Circle</a><a href="#committee">Core Committee</a></div>
+  <div><h4>Join Ecosystem</h4><p>Have specific partnership queries? Reach our team:</p><a class="btn" href="https://wa.me/918383848516" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
+  <p class="copy">© 2026 InteractUp Community. All rights reserved. Created for students and builders.</p></footer>
+
+<div class="modal" id="modal"><div class="mbox glass"><button class="x" id="mx" aria-label="Close">×</button><div id="mbody"></div></div></div>
 <script src="script.js"></script>
 </body>
 </html>

@@ -1,263 +1,153 @@
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const WA = 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0';
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
-/* Hero word-by-word reveal */
-(() => {
-  const h = $('#heroTitle');
-  const walk = n => {
-    if (n.nodeType === 3) {
-      const f = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach(t => {
-        if (!t.trim()) return f.append(t);
-        const s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.append(s);
-      });
-      n.replaceWith(f);
-    } else [...n.childNodes].forEach(walk);
-  };
-  walk(h);
-  $$('#heroTitle .w').forEach((w, i) => w.style.animationDelay = i * 0.07 + 's');
-})();
+/* ---------- DATA (content mirrors interactup.in) ---------- */
+const NAV = [['home', '🏠', 'Home Lounge'], ['immersion', '🏛️', 'Immersion'], ['booth', '🎙️', 'Speak Booth'], ['gallery', '🖼️', 'Event Gallery'], ['streak', '🏆', 'Streak Arena'], ['matchmaker', '🤝', 'Circle Matches'], ['announcements', '🔔', 'Announcements'], ['committee', '🎖️', 'National Core Committee'], ['startup', '🚀', 'Startup Launch'], ['nutrients', '🧠', 'Mind Nutrients'], ['impact', '📈', 'Impact & Brand']];
+const PROMISE = [['Students', '🎓', 'Leadership, Careers & Real Execution', 'Leadership skills, future-ready skills, CV building & interview crack prep, live projects, internships, freelancing opportunities, volunteering opportunities, and resource materials with the latest AI updates.'],
+['Working Professionals', '💼', 'Domain Circles, Wealth & Meetups', 'Online & offline professional networking meetups, domain-specific communities across Engineering, Medical, Law, Management, Finance & Tech, a Saving & Investment Community, plus additional project & freelancing opportunities.'],
+['Startups & Builders', '🚀', 'Funding, Summits & Global Testing Ground', 'Funding opportunities, latest ecosystem exposure, startup summits, business exposure & meetups, pitching competitions, plus a testing ground where new ideas are tried & tested internationally and by interested builders.']];
+const STATS = [['6,000+', 'Community Members Pan-India'], ['45+', 'Campus Chapters & Reach'], ['Live Projects', 'Field Audits, Research & Campus Drives'], ['National', 'Competitions & Case Leagues'], ['Internships', '& Freelancing Pathways'], ['Global Meets', 'International Monthly Meets'], ['Startup Lab', 'Pitching & Idea Testing Ground'], ['AI & Career', 'AI Updates & Career Readiness']];
+const TRACKS = [['🕵️', 'Mystery Audit', 'Past Live Project', 'Pan-India store, branch & customer experience audits', 'On-ground customer experience evaluations, branch service-quality checks, and compliance reporting executed seamlessly across multiple Indian cities by trained student & campus observers.'],
+['🏢', 'Fixed Asset Audit', 'Past Live Project', 'Physical asset verification, tagging & location reconciliation', 'Student teams verify, tag and reconcile physical assets against registers across client locations.'],
+['📦', 'Stock Audit', 'Past Live Project', 'Warehouse & retail physical inventory verification', 'Physical inventory counts and verification across warehouses and retail outlets, with structured reporting.'],
+['📊', 'Pan-India Market & Youth Research', 'Pan-India Track', 'Primary field surveys, retail checks & youth consumer insights', 'Primary field surveys, retail checks and youth consumer insights gathered by multidisciplinary cohorts.'],
+['📣', 'Campus Activation & Youth Awareness', 'Pan-India Track', '45+ campus outreach, product launches & brand awareness drives', 'Campus outreach, product launches and brand awareness drives across 45+ campuses.'],
+['🏆', 'Managed Corporate Competitions', 'Pan-India Track', 'Turnkey national case, pitch & talent scouting challenges', 'Turnkey national case, pitch and talent scouting challenges managed end to end.']];
+const INITS = [['🎓', 'Core Student Community', 'Engaging challenges, mock interviews, and peer learning to sharpen both soft & hard skills.', 'Hard Skills & Careers', 'student'], ['💼', 'InteractUp Professionals', 'Cross-industry networking hub for working professionals, domain specialists & leaders—referrals, insights & city meets.', 'Hard Skills & Careers', 'professionals'],
+['🗣️', 'Fluency & Weekend Sessions', 'Weekly certified fluency batches, debates, extempore & Inner Circle networking—100% free.', 'Soft Skills & Stage', 'fluency'], ['🧠', 'Mind Nutrients', 'Invite-only peer learning on modern AI workflows, strategy, valuation & practical hard skills.', 'Hard Skills & Careers', 'nutrients'],
+['🕵️', 'Live Projects', 'Real-time corporate assignments—Mystery Audits, Stock & Fixed Asset Audits, and market research.', 'Execution & Startups', 'live'], ['🎤', 'InspireTalk (Leadership)', 'Exclusive speaker series with industry titans, founders, and visionary executives.', 'Soft Skills & Stage', 'inspiretalk'],
+['🎭', 'Theatre Group', 'Creative storytelling, acting, and scriptwriting for confident expressive communication.', 'Soft Skills & Stage', 'theatre'], ['🔗', 'LinkedIn Personal Branding', 'Peer-to-peer visibility, profile optimization, CV reviews & professional growth support.', 'Hard Skills & Careers', 'linkedin'],
+['📐', 'Blueprint Syndicate', 'Analytical thinking, strategic business models & execution-based startup ideation.', 'Execution & Startups', 'blueprint'], ['🚀', 'Start-Up Group', 'Collaborative ecosystem helping early-stage founders solve bottlenecks and prepare to raise funds.', 'Execution & Startups', 'startup'],
+['🤍', 'Connect Circle', 'Emotional wellness & empathetic peer sanctuary turning strangers into lifelong family.', 'Wellness & Global', 'connect'], ['🌱', 'InteractUp Social', 'Social impact and community welfare arm dedicated to giving back meaningfully to society.', 'Wellness & Global', 'social'], ['🌍', 'InteractUp International', 'Global collaborations and cross-border cultural & youth leadership exchanges.', 'Wellness & Global', 'international']];
+const HUES = [['#8b5cf6', '#22d3ee'], ['#fb7185', '#8b5cf6'], ['#22d3ee', '#10b981'], ['#f59e0b', '#fb7185'], ['#6366f1', '#ec4899'], ['#14b8a6', '#6366f1'], ['#0ea5e9', '#8b5cf6'], ['#f43f5e', '#f59e0b']];
+const BEN = [['Skill & Leadership', 'Campus Competitions', 'Structured campus competitions built to cultivate soft skills, leadership, and future-leader readiness for students across every academic discipline.'], ['Campus R&D', 'Research & Development (R&D) Integration', 'InteractUp continuously researches new skill workflows; campus management can collaborate in R&D and deploy proven student-support techniques on campus.'], ['Campus Impact', 'Campus Live Projects', 'Industry live projects brought directly to campus, tailored to campus requirements for measurable student impact and elevated campus visibility.'], ['Career Pathways', 'Campus Internships', 'Curated internship pathways aligned to campus schedules and student specializations across Engineering, Medical, Law, Management, Commerce, and Arts.'], ['Global Delegates', 'International Delegation Exposure', 'InteractUp International hosts monthly meets with global delegates; selected campus students receive exclusive international delegation opportunities.'], ['Flagship Immersions', 'Campus Immersion Programs', 'Structured immersion programs, including flagship cohorts like the New Delhi Edition, hosted for partner campuses and student delegates.'], ['Disclosed to Partner Colleges', 'Many Other Evolving Benefits', 'Many other benefits that come up from time to time, given to and disclosed directly to official partner colleges as new national initiatives, summits, and opportunities roll out.']];
+const PILLARS = [['01', 'Applied Simulation', 'Students navigate ambiguous briefs, live markets, and constrained resources.'], ['02', 'Facilitated Debrief', 'External trainers dissect decision-making, biases, and team dynamics after each round.'], ['03', '360° Observation', 'Continuous tracking of leadership, composure, and analytical clarity during the programme.'], ['04', 'Faculty Insights', 'Partner institutions receive a qualitative cohort summary of strengths and growth areas.']];
+const COMP = 'Leadership & Decision-Making,Teamwork & Collaboration,Critical Thinking & Logic,Communication & Negotiation,Creativity & Innovation,Adaptability & Composure,Entrepreneurial Initiative,Analytical & Data Reasoning,Digital & Technical Fluency,Ethical Judgement,Executive Stage Presence,Crisis & Resource Management'.split(',');
+const COVER = ['Student accommodation arrangements', 'Meals throughout the programme', 'Structured immersion & market challenges', 'Expert-led workshops & facilitators', 'Behavioural tracking & InteractUp Credits', 'Curated mind games & technical sprints', 'Guided Delhi sightseeing itinerary', 'On-ground coordination & all materials'];
+const GAL = [['Leader Talks', 'InspireTalk Leadership Series', '🎤'], ['Debates & Battles', 'Impromptu Debate Clash', '⚔️'], ['Workshops & Meetups', 'Casing Frameworks Workshop', '📊'], ['Workshops & Meetups', 'Connect Circle Offline Meetup', '🤝'], ['Reels & Clips', 'Stage Fear Conquered', '🎬'], ['Leader Talks', 'Founders Fireside', '💡'], ['Debates & Battles', 'Weekend Extempore Battle', '🥊'], ['Reels & Clips', 'Campus Highlights', '📹']];
+const NEWS = [['Active Slots', 'May 2026', "Mrs. Shukla's Fluency Chapters: Mon/Wed Slots Open", 'Mrs. Shweta Shukla has opened 2 remaining slot allocations for the intensive impromptu speaking and operations coaching batches. Batch sizes are strictly capped at 4 people to maximize diagnostics.', ['Book Slot Allocation', '#portal']], ['Community Update', 'May 2026', 'Connect Circle: City Chapter Bangalore Meetup', 'Announcing the offline Bangalore Chapter mixer for students and professionals across all streams next weekend. Exchange zero-ego referrals, share CV diagnostics, and build real human support chapters.', ['Request Invite', WA]], ['Global Achievement', 'May 2026', 'InteractUp Crosses 5,000 Confident Builders', 'We are thrilled to celebrate reaching 5,000 active members in our virtual community! Together, we have solved over 400 business casing outlines and helped 300+ students conquer stage anxiety.', null]];
+const PRIV = [['📄', 'Onboarding Credential', 'Official Executive Offer Letter', 'Authenticated appointment letter on formal InteractUp corporate stationery certifying your tenure, executive role, and community credentials.', 'Issued on formal corporate stationery'], ['🎓', 'End of Tenure', 'Certificate of Tenure Completion', 'Formal institutional accreditation awarded upon successful conclusion of your official executive tenure with a verifiable verification code.', 'Includes verifiable credential code'], ['🖋️', "Founder's Office", 'Letter of Recommendation (LOR)', 'Bespoke executive reference letter signed by Founders & Board of Directors for university admissions, venture grants, and leadership roles. Authored strictly based on your performance, initiative, and appreciation standing during tenure.', 'Signed by Founders & Board'], ['🌐', 'Lifetime Access', 'InteractUp Executive Alum Guild', 'Lifetime VIP access to our closed executive alumni directory, senior corporate mentors, venture capital syndicates, and private alumni mixers worldwide.', 'Post-tenure executive network'], ['💼', '20-Year Sovereign Board Fund', 'Board Share & 20-Year Profit Endowment', 'Receive annual financial distributions for 20 years post-tenure from the Sovereign Board Fund. Payout allocation is calculated based on net appreciation points, leadership tenure, and zero-infraction standing.', 'Long-term board profit distribution'], ['🤝', 'Annual Contribution Pool', 'Community Fund', 'Every year, a dedicated Community Fund is built across the tenure. All the amount collected in the Community Fund throughout the whole year is distributed at the end of tenure to the members in the exact ratio of their contribution.', 'Distributed at end of tenure in contribution ratio'], ['✨', 'Milestone Unlocks', 'Many More Sovereign Privileges', 'Classified institutional benefits, founder grants, speaker fellowships, and private global roundtables will be unsealed as milestones are conquered.', 'Unlocked continuously with impact milestones']];
+const PORTAL = [['InteractUp WhatsApp Official', 'Main entry point to communicate, interact and join weekend debates.', WA], ['Connect Circle Registration', 'Join curated emotional wellness circles of 10-12 peers.', WA], ['Certified Fluency Coaching', "Secure your place in Shweta Shukla's weekly 4-person coaching.", 'https://wa.me/918383848516'], ['Professional City Meetups', 'Submit details to join local working-professional city networking meetups across all fields.', WA], ['Corporate Chapters & Referrals', 'Submit details to unlock cross-industry corporate chapters and referrals across every domain.', WA]];
 
-/* Scroll progress + glow cursor */
-addEventListener('scroll', () => {
-  $('#progress').style.width = scrollY / (document.body.scrollHeight - innerHeight) * 100 + '%';
-});
-addEventListener('mousemove', e => { const c = $('#cursor'); c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px'; });
+/* ---------- Photos: drop files in /photos with these names; gradients are the fallback ---------- */
+function paint(el, file, i) {
+  const [a, b] = HUES[i % HUES.length]; el.style.background = `linear-gradient(135deg,${a},${b})`;
+  const im = new Image(); im.onload = () => { el.style.background = `url(photos/${file}) center/cover`; }; im.src = 'photos/' + file;
+}
+const tile = (cls, c, t, e, d = '') => `<figure class="ph ${cls}" data-c="${c}"><span class="o"></span><em>${e}</em><figcaption><small>${c}</small>${t}${d ? `<p>${d}</p>` : ''}</figcaption></figure>`;
 
-/* Reveal on scroll + count-up */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('in');
-  e.target.querySelectorAll('[data-n]').forEach(el => {
-    const end = +el.dataset.n, t0 = performance.now();
-    const tick = t => {
-      const p = Math.min((t - t0) / 1800, 1);
-      el.textContent = Math.floor(end * (1 - Math.pow(1 - p, 3))).toLocaleString();
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-  io.unobserve(e.target);
-}), { threshold: .2 });
-$$('.reveal').forEach(el => io.observe(el));
+/* ---------- Render ---------- */
+$('#navList').innerHTML = NAV.map(n => `<a href="#${n[0]}" data-id="${n[0]}"><span>${n[1]}</span>${n[2]}</a>`).join('');
+$('#marq').innerHTML = [...Array(2)].map(() => ['SPEAK FEARLESSLY', '★', 'CONNECT AUTHENTICALLY', '★', 'LEAD BOLDLY', '★', 'PAN-INDIA ECOSYSTEM', '★'].map(s => `<span>${s}</span>`).join('')).join('');
+$('#promiseGrid').innerHTML = PROMISE.map(p => `<article class="card tilt reveal"><i>${p[1]}</i><span class="chip">${p[0]}</span><h3>${p[2]}</h3><p>${p[3]}</p></article>`).join('');
+$('#stats').innerHTML = STATS.map(s => `<div class="reveal"><b ${/^\d/.test(s[0]) ? `data-n="${parseInt(s[0].replace(',', ''))}" data-s="+"` : ''}>${/^\d/.test(s[0]) ? 0 : s[0]}</b><small>${s[1]}</small></div>`).join('');
+$('#tracks').innerHTML = TRACKS.map((t, i) => `<button class="trk ${i ? '' : 'on'}" data-i="${i}"><i>${t[0]}</i><b> ${t[1]}</b> <small>${t[2]}</small><small>${t[3]}</small></button>`).join('');
+const feat = i => { const t = TRACKS[i]; $('#feat').innerHTML = `<span class="chip">✓ ${t[2]} • Pan-India Multidisciplinary Cohort</span><h3>${t[0]} ${t[1]}</h3><p class="mute">${t[4]}</p><div class="cities">${['Delhi NCR', 'Mumbai', 'Bengaluru', 'Pune', 'Kolkata', 'Tier-2/3 Hubs'].map(c => `<span>${c}</span>`).join('')}</div>`; $$('.trk').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); };
+feat(0); $$('.trk').forEach(b => b.onclick = () => feat(+b.dataset.i));
+const IC = ['All Initiatives (13)', '🎙️ Soft Skills & Stage', '📊 Hard Skills & Careers', '🚀 Execution & Startups', '🤍 Wellness & Global'];
+$('#initFilters').innerHTML = IC.map((c, i) => `<button class="fb ${i ? '' : 'on'}">${c}</button>`).join('');
+$('#initGrid').innerHTML = INITS.map(n => tile('', n[3], n[1], n[0], n[2])).join('');
+$$('#initGrid .ph').forEach((p, i) => paint(p, INITS[i][4] + '.jpg', i));
+$$('#initFilters .fb').forEach((b, k) => b.onclick = () => { $$('#initFilters .fb').forEach(x => x.classList.remove('on')); b.classList.add('on'); $$('#initGrid .ph').forEach(p => p.classList.toggle('hide', k > 0 && !b.textContent.includes(p.dataset.c))); });
+let ci = 0; const car = () => { const b = BEN[ci]; $('#carBody').innerHTML = `<h4>${b[0].toUpperCase()}</h4><h3>${b[1]}</h3><p class="mute">${b[2]}</p>`; $('#cCount').textContent = `${ci + 1} / ${BEN.length}`; };
+$('#cPrev').onclick = () => { ci = (ci + BEN.length - 1) % BEN.length; car(); }; $('#cNext').onclick = () => { ci = (ci + 1) % BEN.length; car(); }; car(); setInterval(() => { ci = (ci + 1) % BEN.length; car(); }, 7000);
+$('#immPillars').innerHTML = PILLARS.map(p => `<div class="card tilt reveal"><b>${p[0]}</b><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('');
+$('#comp').innerHTML = COMP.map(c => `<span>${c}</span>`).join(''); $('#cover').innerHTML = COVER.map(c => `<li>${c}</li>`).join('');
+const est = () => { const s = +$('#sz').value, d = +$('#du').value; $('#szV').textContent = s + ' students'; $('#duV').textContent = d + ' days'; $('#tot').textContent = '₹' + (s * d * 3000).toLocaleString('en-IN'); };
+$('#sz').oninput = $('#du').oninput = est; est();
+const GF = ['All Archive', 'Leader Talks', 'Debates & Battles', 'Reels & Clips', 'Workshops & Meetups'];
+$('#galFilters').innerHTML = GF.map((c, i) => `<button class="fb ${i ? '' : 'on'}">${c}</button>`).join('');
+$('#gal').innerHTML = GAL.map(g => tile('', g[0], g[1], g[2])).join('');
+$$('#gal .ph').forEach((p, i) => paint(p, `gallery${i + 1}.jpg`, i + 2));
+$$('#galFilters .fb').forEach((b, k) => b.onclick = () => { $$('#galFilters .fb').forEach(x => x.classList.remove('on')); b.classList.add('on'); $$('#gal .ph').forEach(p => p.classList.toggle('hide', k > 0 && p.dataset.c !== b.textContent)); });
+$$('#gal .ph').forEach(p => p.onclick = () => { $('#lbc').innerHTML = p.outerHTML; const c = $('#lbc .ph'); c.classList.add('big2'); c.style.cssText = p.style.cssText; $('#lb').classList.add('open'); });
+$('#lb').onclick = () => $('#lb').classList.remove('open');
+$('#news').innerHTML = NEWS.map(n => `<article class="card tilt reveal"><span class="chip">${n[0]} · ${n[1]}</span><h3>${n[2]}</h3><p>${n[3]}</p>${n[4] ? `<a class="lnk" href="${n[4][1]}" ${n[4][1][0] != '#' ? 'target="_blank" rel="noopener"' : ''}>${n[4][0]} →</a>` : ''}</article>`).join('');
+$('#priv').innerHTML = PRIV.map(p => `<article class="card tilt reveal"><i>${p[0]}</i><span class="chip">${p[1]}</span><h3>${p[2]}</h3><p>${p[3]}</p><small class="mute">${p[4]}</small></article>`).join('');
+$('#portalGrid').innerHTML = PORTAL.map(p => `<article class="card tilt reveal"><h3>${p[0]}</h3><p>${p[1]}</p><a class="btn ghost sm" href="${p[2]}" target="_blank" rel="noopener">APPLY / OPEN FORM</a></article>`).join('');
 
-/* 3D tilt cards */
-$$('.tilt').forEach(c => {
-  c.addEventListener('mousemove', e => {
-    const r = c.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    c.style.transform = `perspective(700px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateY(-6px)`;
-  });
-  c.addEventListener('mouseleave', () => c.style.transform = '');
-});
+/* ---------- Hero words, drawer, theme, scroll icon, reveal, tilt ---------- */
+(() => { const w = n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) return f.append(t); const s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.append(s); }); n.replaceWith(f); } else [...n.childNodes].forEach(w); }; w($('#heroTitle')); $$('#heroTitle .w').forEach((e, i) => e.style.animationDelay = i * .06 + 's'); })();
+const drawer = o => { $('#drawer').classList.toggle('open', o); $('#scrim').classList.toggle('open', o); };
+$('#menuBtn').onclick = () => drawer(!$('#drawer').classList.contains('open')); $('#scrim').onclick = () => drawer(false); $$('#navList a').forEach(a => a.onclick = () => drawer(false));
+const setTheme = t => { document.documentElement.dataset.theme = t; $('#theme').textContent = t === 'dark' ? '🌙' : '☀️'; store.set('iu-theme', t); };
+setTheme(store.get('iu-theme') || 'dark'); $('#theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+const onScroll = () => { const p = scrollY / Math.max(1, document.body.scrollHeight - innerHeight); $('#sring').style.strokeDashoffset = 132 * (1 - p); $('#sarrow').textContent = scrollY > 300 ? '↑' : '↓';
+  let cur = ''; NAV.forEach(n => { const e = document.getElementById(n[0]); if (e && e.getBoundingClientRect().top < innerHeight * .4) cur = n[0]; }); $$('#navList a').forEach(a => a.classList.toggle('on', a.dataset.id === cur)); };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+$('#scrollIcon').onclick = () => scrollTo({ top: scrollY > 300 ? 0 : innerHeight * .9, behavior: 'smooth' });
+addEventListener('mousemove', e => { const g = $('#glow'); g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; });
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in');
+  e.target.querySelectorAll('[data-n]').forEach(c => cnt(c)); if (e.target.dataset.n) cnt(e.target); io.unobserve(e.target); }), { threshold: .15 });
+function cnt(el) { const end = +el.dataset.n, t0 = performance.now(); const f = t => { const p = Math.min((t - t0) / 1800, 1); el.textContent = Math.floor(end * (1 - Math.pow(1 - p, 3))).toLocaleString() + (p == 1 ? el.dataset.s || '' : ''); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+$$('.reveal,.glass.tilt,.hero b[data-n]').forEach(e => io.observe(e));
+const tilt = () => $$('.tilt,.ph').forEach(c => { c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-4px)`; const em = c.querySelector('em'); if (em) em.style.transform = `translate(${x * 26}px,${y * 26}px)`; }); c.addEventListener('mouseleave', () => { c.style.transform = ''; const em = c.querySelector('em'); if (em) em.style.transform = ''; }); }); tilt();
 
-/* Particle network background (mouse-reactive) */
-(() => {
-  const cv = $('#bg'), ctx = cv.getContext('2d');
-  let W, H, mx = -999, my = -999, P = [];
-  const size = () => {
-    W = cv.width = innerWidth; H = cv.height = innerHeight;
-    P = Array.from({ length: Math.min(90, W / 14) }, () => ({
-      x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5
-    }));
-  };
-  size(); addEventListener('resize', size);
-  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  (function loop() {
-    ctx.clearRect(0, 0, W, H);
-    P.forEach((p, i) => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > W) p.vx *= -1;
-      if (p.y < 0 || p.y > H) p.vy *= -1;
-      const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
-      if (d < 120) { p.x += dx / d * 1.5; p.y += dy / d * 1.5; }
-      ctx.fillStyle = 'rgba(167,139,250,.8)';
-      ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 7); ctx.fill();
-      for (let j = i + 1; j < P.length; j++) {
-        const q = P[j], dd = Math.hypot(p.x - q.x, p.y - q.y);
-        if (dd < 130) {
-          ctx.strokeStyle = `rgba(34,211,238,${.18 * (1 - dd / 130)})`;
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-        }
-      }
-    });
-    requestAnimationFrame(loop);
-  })();
-})();
+/* ---------- Particle network (theme aware) ---------- */
+(() => { const cv = $('#bg'), cx = cv.getContext('2d'); let W, H, mx = -999, my = -999, P = [];
+  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; P = Array.from({ length: Math.min(80, W / 16) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5 })); };
+  size(); addEventListener('resize', size); addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function loop() { cx.clearRect(0, 0, W, H); const dark = document.documentElement.dataset.theme === 'dark', dc = dark ? '167,139,250' : '109,40,217', lc = dark ? '34,211,238' : '124,58,237';
+    P.forEach((p, i) => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy); if (d < 120) { p.x += dx / d * 1.5; p.y += dy / d * 1.5; }
+      cx.fillStyle = `rgba(${dc},.7)`; cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 7); cx.fill();
+      for (let j = i + 1; j < P.length; j++) { const q = P[j], dd = Math.hypot(p.x - q.x, p.y - q.y); if (dd < 130) { cx.strokeStyle = `rgba(${lc},${.2 * (1 - dd / 130)})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(q.x, q.y); cx.stroke(); } } });
+    requestAnimationFrame(loop); })(); })();
 
-
-/* Streak simulator: losses pause, never reset */
-(() => {
-  const lv = ['Newcomer', 'Speaker', 'Debater', 'Orator', 'Leader', 'Legend'];
-  let n = 0;
-  const L = $('#ladder');
-  const render = () => {
-    L.innerHTML = lv.map((x, i) => `<div class="step ${i <= n ? 'on' : ''}"><b>${i}</b>${x}</div>`).join('');
-  };
-  const say = t => $('#feed').textContent = t;
-  $('#win').onclick = () => {
-    if (n < lv.length - 1) { n++; say(`🏆 Victory! You reached ${lv[n]}. Certificate unlocked with a verifiable ID.`); }
-    else say('👑 Maximum level. You are a Legend.');
-    render();
-  };
-  $('#lose').onclick = () => say(`🛡️ Streak paused at ${lv[n]}. Your rank is safe. Your next win resumes it.`);
-  $('#reset').onclick = () => { n = 0; say('Reset. Start climbing again.'); render(); };
-  render();
-})();
-
-/* Find-your-circle quiz */
-(() => {
-  const Q = [
-    ['What is your profile?', ['Student', 'MBA / CA / Finance', 'Founder', 'Creative']],
-    ['Top upskilling priority?', ['Speaking & fluency', 'Personal branding', 'Wellness & friends', 'Pitching startups']],
-    ['Weekly commitment?', ['Every week', 'Bi-weekly', 'Weekends only']]
-  ];
-  const out = {
-    'Speaking & fluency': '🎙️ Impromptu Fluency Chapters', 'Personal branding': '💼 LinkedIn Builders Circle',
-    'Wellness & friends': '🌱 Connect Circle', 'Pitching startups': '🚀 Startup Launchpad'
-  };
-  const box = $('#quiz');
-  let step = 0, ans = [];
-  const show = () => {
-    if (step >= Q.length) {
-      box.innerHTML = `<p class="lead">Your curated match</p><div class="result">${out[ans[1]]}</div>
-        <p class="lead">Matched for a ${ans[0].toLowerCase()} who commits: ${ans[2].toLowerCase()}.</p>
-        <a class="btn" href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">Join this circle</a>
-        <button class="btn ghost" id="rq">Restart</button>`;
-      $('#rq').onclick = () => { step = 0; ans = []; show(); };
-      return;
-    }
-    box.innerHTML = `<h3>${step + 1}/${Q.length} · ${Q[step][0]}</h3><div class="opts">${Q[step][1].map(o => `<button class="opt">${o}</button>`).join('')}</div>`;
-    $$('.opt').forEach(b => b.onclick = () => { ans.push(b.textContent); step++; show(); });
-  };
-  show();
-})();
-
-/* ===== REAL Speaker Booth: mic + live waveform + live transcript + scoring ===== */
-(() => {
-  const topics = ['If you had to launch a startup with the peer next to you, what would you co-create?',
-    'Is failure the best teacher? Defend your answer.', 'Social media: a bridge or a wall for youth?',
-    'Describe India in 2047 as its leader.', 'Sell me a pen made of ice.', 'Why do nervous people make great leaders?'];
-  const STOP = new Set('the a an and or of to in on for with is are be you your what would if had that this it as at by from do how why'.split(' '));
-  const FILL = /\b(um+|uh+|er+|ah+|hmm+|like|you know|basically|literally|actually)\b/gi;
-  const cv = $('#wave'), cx = cv.getContext('2d');
-  let ctxA, an, stream, rec, raf, tick, topic, left, text, interim, t0, loud, frames, running;
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  const setUI = (on) => {
-    $('#startBtn').hidden = on; $('#stopBtn').hidden = !on;
-    $('#dot').classList.toggle('on', on); $('#recTxt').textContent = on ? 'REC: SPEECH ANALYSIS LIVE' : 'MIC READY';
-  };
-  const draw = () => {
-    const d = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(d);
-    cx.clearRect(0, 0, cv.width, cv.height);
-    const n = 64, w = cv.width / n; let sum = 0;
-    for (let i = 0; i < n; i++) {
-      const v = d[i * 2] / 255; sum += v;
-      const hgt = Math.max(4, v * cv.height * .95);
-      const g = cx.createLinearGradient(0, cv.height, 0, 0);
-      g.addColorStop(0, '#8b5cf6'); g.addColorStop(1, '#22d3ee');
-      cx.fillStyle = g; cx.fillRect(i * w + 2, (cv.height - hgt) / 2, w - 4, hgt);
-    }
-    frames++; if (sum / n > .06) loud++;
-    raf = requestAnimationFrame(draw);
-  };
-  const start = async () => {
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-    catch { $('#live').textContent = '⚠️ Microphone blocked. Allow mic access in your browser, then retry.'; return; }
-    ctxA = new (window.AudioContext || window.webkitAudioContext)();
-    an = ctxA.createAnalyser(); an.fftSize = 256; ctxA.createMediaStreamSource(stream).connect(an);
-    topic = topics[Math.floor(Math.random() * topics.length)]; $('#topic').textContent = topic;
-    text = ''; interim = ''; loud = 0; frames = 0; left = 30; t0 = Date.now(); running = true;
-    $('#diag').hidden = true; $('#secs').textContent = '30s';
-    $('#live').textContent = SR ? '🎙️ Listening for your voice… start speaking on your topic!' : '🎙️ Live transcription isn’t supported in this browser (use Chrome/Edge). Voice analysis still works.';
-    if (SR) {
-      rec = new SR(); rec.continuous = true; rec.interimResults = true; rec.lang = 'en-IN';
-      rec.onresult = e => {
-        interim = '';
-        for (let i = e.resultIndex; i < e.results.length; i++) {
-          const r = e.results[i];
-          if (r.isFinal) text += r[0].transcript + ' '; else interim += r[0].transcript;
-        }
-        $('#live').textContent = '🎙️ ' + (text + interim).slice(-220);
-      };
-      rec.onend = () => { if (running) try { rec.start(); } catch {} };
-      rec.start();
-    }
-    setUI(true); draw();
-    tick = setInterval(() => { left--; $('#secs').textContent = left + 's'; if (left <= 0) finish(); }, 1000);
-  };
-  const finish = () => {
-    if (!running) return; running = false;
-    clearInterval(tick); cancelAnimationFrame(raf);
-    try { rec && rec.stop(); } catch {}
-    stream.getTracks().forEach(t => t.stop()); ctxA.close();
-    cx.clearRect(0, 0, cv.width, cv.height); setUI(false);
-    const full = (text + interim).trim(), words = full ? full.split(/\s+/).length : 0;
-    const mins = Math.max((Date.now() - t0) / 60000, .1), wpm = Math.round(words / mins);
-    const fills = (full.match(FILL) || []).length, voice = frames ? loud / frames : 0;
-    const key = topic.toLowerCase().replace(/[^a-z ]/g, '').split(' ').filter(w => w.length > 3 && !STOP.has(w));
-    const low = full.toLowerCase(), hit = key.filter(k => low.includes(k.slice(0, 5))).length;
-    const silent = SR ? words === 0 : voice < .05;
-    const rel = silent ? 0 : Math.min(100, Math.round(25 + hit / Math.max(key.length, 1) * 55 + Math.min(words, 60) / 60 * 20));
-    const pace = SR ? Math.max(0, 100 - Math.abs(wpm - 140) * .6) : 70;
-    const flu = silent ? 0 : Math.round(Math.max(0, Math.min(100, pace * .5 + voice * 100 * .3 + 20 - fills * 4)));
-    $('#d1').textContent = flu + '%'; $('#d2').textContent = silent ? '0% (Silent)' : rel + '%';
-    $('#d3').textContent = SR ? wpm : '–'; $('#d4').textContent = fills;
-    $('#cap').innerHTML = silent
-      ? '⚠️ <b>No speech detected.</b> Your mic was quiet or muted. Speak clearly and click Try Again.'
-      : (full ? '“' + full + '”' : 'Voice detected. Transcript unavailable in this browser.');
-    $('#share').href = 'https://wa.me/?text=' + encodeURIComponent(`I just took the InteractUp 30s Speaker Booth challenge! Fluency ${flu}%, ${SR ? wpm + ' WPM' : 'voice analysed'}. Try it: https://www.interactup.in`);
-    $('#diag').hidden = false; $('#diag').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
-  $('#startBtn').onclick = start; $('#stopBtn').onclick = finish;
-  $('#again').onclick = () => { $('#diag').hidden = true; $('#live').textContent = '🎙️ Live transcription appears here as you speak…'; $('#secs').textContent = '30s'; };
-})();
-
-/* ===== Interactive gallery (swap `img` URLs with real event photos) ===== */
-(() => {
-  const items = [
-    { c: 'Leader Talks', t: 'National Leadership Summit', e: '🎤', a: '#8b5cf6', b: '#22d3ee', img: '' },
-    { c: 'Debates', t: 'Impromptu Debate Clash', e: '⚔️', a: '#fb7185', b: '#8b5cf6', img: '' },
-    { c: 'Workshops', t: 'Casing Frameworks Lab', e: '📊', a: '#22d3ee', b: '#10b981', img: '' },
-    { c: 'Meetups', t: 'Connect Circle Mixer', e: '🤝', a: '#f59e0b', b: '#fb7185', img: '' },
-    { c: 'Reels', t: 'Stage Fear Conquered', e: '🎬', a: '#6366f1', b: '#ec4899', img: '' },
-    { c: 'Workshops', t: 'Startup Launchpad Day', e: '🚀', a: '#14b8a6', b: '#6366f1', img: '' },
-    { c: 'Leader Talks', t: 'University Immersion Delhi', e: '🏛️', a: '#0ea5e9', b: '#8b5cf6', img: '' },
-    { c: 'Meetups', t: '5,000 Member Celebration', e: '🎉', a: '#f43f5e', b: '#f59e0b', img: '' }
-  ];
-  const cats = ['All', ...new Set(items.map(i => i.c))];
-  const bg = i => i.img ? `background:url(${i.img}) center/cover` : `background:linear-gradient(135deg,${i.a},${i.b})`;
-  const tile = i => `<figure class="ph" data-c="${i.c}" style="${bg(i)}"><span class="orb o1"></span><span class="orb o2"></span><em>${i.e}</em><figcaption><small>${i.c}</small>${i.t}</figcaption></figure>`;
-  $('#filters').innerHTML = cats.map((c, k) => `<button class="chip-btn ${k ? '' : 'on'}">${c}</button>`).join('');
-  $('#gal').innerHTML = items.map(tile).join('');
-  $$('.chip-btn').forEach(b => b.onclick = () => {
-    $$('.chip-btn').forEach(x => x.classList.remove('on')); b.classList.add('on');
-    $$('.ph').forEach(p => p.classList.toggle('hide', b.textContent !== 'All' && p.dataset.c !== b.textContent));
-  });
-  $$('.ph').forEach((p, k) => {
-    p.addEventListener('mousemove', e => {
-      const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      p.style.transform = `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale(1.03)`;
-      p.querySelector('em').style.transform = `translate(${x * 30}px,${y * 30}px)`;
-      p.querySelector('.o1').style.transform = `translate(${x * -40}px,${y * -40}px)`;
-    });
-    p.addEventListener('mouseleave', () => { p.style.transform = ''; p.querySelector('em').style.transform = ''; });
-    p.onclick = () => { $('#lbc').innerHTML = tile(items[k]); $('#lbc .ph').classList.add('big'); $('#lb').classList.add('open'); };
-  });
-  $('#lb').onclick = () => $('#lb').classList.remove('open');
-  addEventListener('keydown', e => e.key === 'Escape' && $('#lb').classList.remove('open'));
-})();
-
-/* ===== LinkedIn post builder ===== */
-$('#lkGo').onclick = () => {
-  const w = $('#lkWin').value.trim() || 'pushed past my comfort zone';
-  $('#post').textContent = `🚀 ${$('#lkType').value} with @InteractUp.\n\n${w.charAt(0).toUpperCase() + w.slice(1)}.\n\nThree lessons:\n1️⃣ Start before you feel ready.\n2️⃣ Consistency beats talent.\n3️⃣ Your circle shapes your confidence.\n\nIf stage fear is holding you back, join India's most supportive student community. 100% free.\n\n#InteractUp #Leadership #PublicSpeaking #StudentBuilders`;
+/* ---------- Modals ---------- */
+const openM = h => { $('#mbody').innerHTML = h; $('#modal').classList.add('open'); document.body.classList.add('lock'); };
+const closeM = () => { $('#modal').classList.remove('open'); document.body.classList.remove('lock'); };
+$('#mx').onclick = closeM; $('#modal').onclick = e => e.target.id === 'modal' && closeM(); addEventListener('keydown', e => { if (e.key === 'Escape') { closeM(); $('#lb').classList.remove('open'); drawer(false); } });
+const M = {
+  comps: () => `<h3>🏆 Active Competitions & Showcases</h3><p>Browse active public speaking showcases, debate tournaments, and wellness socials inside the InteractUp ecosystem.</p><table><tr><th>Competition / Event Title</th><th>Status</th><th>Details & Soft Skill Focus</th><th>Action</th></tr><tr><td colspan="4">Live listings are published by the Admin Console. Join the WhatsApp community to hear first.</td></tr></table><a class="btn" href="${WA}" target="_blank" rel="noopener">Join WhatsApp</a>`,
+  login: () => `<h3>🔐 InteractUp Community Access</h3><p>Sign in with your InteractUp Email & Password to access your Member Portal or Admin Console.</p><input type="email" placeholder="Email"><input type="password" placeholder="Password"><button class="btn" onclick="this.nextElementSibling.hidden=false">Sign In to Portal</button><p hidden style="color:var(--c)">Invalid email or password. Please check with Master Admin.</p>`,
+  team: () => `<h3>🏛️ National Core Committee</h3><p>Tenure Rosters & Profiles Under Curation.</p><p>Meet the people who make it happen — members united by a shared purpose of empowering individuals, nurturing talent, and creating opportunities for growth.</p>`,
+  volunteer: () => `<h3>🤝 Confirm Volunteering Inquiry</h3><p>Are you sure you want to proceed to WhatsApp (<b>+91 83838 48516</b>) to apply for volunteering with the NGO and joining the National Core Committee?</p><div class="row"><button class="btn ghost" onclick="closeM()">Cancel</button><a class="btn" href="https://wa.me/918383848516?text=${encodeURIComponent("I want to volunteer for the NGO, please let me know if there is any space and also let me know Round 1 of selection process.")}" target="_blank" rel="noopener">Yes, Proceed to WhatsApp →</a></div>`,
+  collab: () => `<h3>🤝 Collaborate With InteractUp</h3><p>Choose how your college or organization would like to partner with InteractUp's pan-India network (6,000+ members across 45+ campuses):</p><div class="res">${[['🏛️ College Collaboration / Campus Chapter', 'Host Immersion programs, speaking/casing cohorts & launch InteractUp on campus'], ['💼 Pan-India Live Project & Field Audits', 'Mystery Audits, Fixed Asset Audits, Stock Audits & pan-India field research'], ['🏆 Branded Competition & Youth Awareness', 'End-to-end flagship competitions & authentic campus branding across India']].map(c => `<a href="https://wa.me/918383848516?text=${encodeURIComponent('Hi InteractUp, I am interested in: ' + c[0])}" target="_blank" rel="noopener"><div><b>${c[0]}</b><br><small class="mute">${c[1]}</small></div></a>`).join('')}</div>`,
+  policy: () => `<h3>⚖️ Accountability Standing & Proportionality Policy</h3><p>Demerit points are tracked independently and are not deducted 1:1 from appreciation points. For critical assignments, 1 demerit may correspond to a deduction of up to 5 appreciation points.</p><table><tr><th>Tier</th><th>Negative pts</th><th>Multiplier</th><th>Status</th></tr><tr><td>Tier 1 (Base)</td><td>1–10</td><td>2x</td><td>Normal Active</td></tr><tr><td>Tier 2 (Elevated)</td><td>11–15</td><td>3x</td><td>Advisory Watch</td></tr><tr><td>Tier 3 (Critical)</td><td>16–31</td><td>4x+</td><td>Strict Probation</td></tr><tr><td>Tier 4 (Actionable)</td><td>32+</td><td>Disciplinary Review</td><td>Subject to Termination</td></tr></table><p><b>Daily tracker updates are mandatory</b> — inform your lead daily, even with zero output, and give advance notice for 2–3 days of absence. <b>Right of appeal:</b> reach out personally to the Admin, your President, or Secretary.</p>`
 };
-$('#lkCopy').onclick = e => { navigator.clipboard.writeText($('#post').textContent); e.target.textContent = 'Copied ✓'; setTimeout(() => e.target.textContent = 'Copy Post', 1500); };
+document.addEventListener('click', e => { const t = e.target.closest('[data-modal]'); if (t) openM(M[t.dataset.modal]()); });
 
-/* ===== Theme toggle ===== */
-$('#theme').onclick = () => {
-  const l = document.documentElement.dataset.theme === 'light';
-  document.documentElement.dataset.theme = l ? '' : 'light';
-};
+/* ---------- Streak simulator ---------- */
+(() => { const lv = ['Newcomer', 'Speaker', 'Debater', 'Orator', 'Leader', 'Legend']; let n = 0, w = 0;
+  const r = () => { $('#ladder').innerHTML = lv.map((x, i) => `<div class="step ${i <= n ? 'on' : ''}"><b>${i}</b>${x}</div>`).join(''); $('#lvl').textContent = lv[n]; $('#wins').textContent = w; }, say = t => $('#feed').textContent = t;
+  $('#win').onclick = () => { w++; if (n < 5) { n++; say(`🏆 Victory! You reached ${lv[n]}. A verified certificate with a database ID is unlocked.`); } else say('👑 Maximum level. You are a Legend.'); r(); };
+  $('#lose').onclick = () => { w = 0; say(`🛡️ Streak paused at ${lv[n]}. Losing does NOT reset your rank — your next win resumes the journey.`); r(); };
+  $('#reset').onclick = () => { n = 0; w = 0; say('Simulator reset. Start climbing again.'); r(); }; r(); })();
+
+/* ---------- LinkedIn builder (+ chime) ---------- */
+$('#lkGo').onclick = () => { const w = $('#lkWin').value.trim() || 'pushed past my comfort zone this week'; $('#post').textContent = `🚀 Milestone unlocked: ${$('#lkType').value.toLowerCase()} with InteractUp.\n\n${w.charAt(0).toUpperCase() + w.slice(1)}.\n\nThree lessons:\n1️⃣ Start before you feel ready.\n2️⃣ Consistency beats talent.\n3️⃣ Your circle shapes your confidence.\n\nIf stage fear is holding you back, join India's most supportive student community — 100% free.\n\n#InteractUp #Leadership #PublicSpeaking #StudentBuilders`; };
+$('#lkCopy').onclick = e => { navigator.clipboard && navigator.clipboard.writeText($('#post').textContent); try { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value = 880; g.gain.setValueAtTime(.15, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .4); o.start(); o.stop(a.currentTime + .4); } catch {} e.target.textContent = 'Copied! Chime Played!'; setTimeout(() => e.target.textContent = 'Copy Post Content', 1800); };
+
+/* ---------- Find your circle ---------- */
+(() => { const Q = [['What is your current profile?', ['Undergraduate Student (All Streams & Disciplines)', 'Postgraduate or Specialized Degree (Any Field)', 'Early Stage Founder or Entrepreneur', 'General Corporate Working Professional', 'Creative Writer, Actor, or Artist']], ['What is your highest upskilling priority?', ['Impromptu Speaking, Stage Fear & Fluency', 'Personal Branding & LinkedIn Networks', 'Mental Wellness, Support & True Friends', 'Structured Problem-Solving, Casework & Analytical Skills', 'Pitching Startups & Raising Venture Funding']], ['What is your weekly commitment capability?', ['Highly consistent: Active weekly meetings', 'Flexible: Bi-weekly workshops & panels', 'Casual: Weekend debates & open DMs']]];
+  const MAP = [['Fluency & Weekend Sessions', 'Theatre Group'], ['LinkedIn Personal Branding', 'Core Student Community'], ['Connect Circle', 'InteractUp Social'], ['Blueprint Syndicate', 'Mind Nutrients'], ['Start-Up Group', 'Startup Launchpad']];
+  let s = 0, a = []; const box = $('#quiz');
+  const show = () => { if (s >= 3) { const m = [...MAP[Q[1][1].indexOf(a[1])]]; if (Q[0][1].indexOf(a[0]) == 3) m.push('InteractUp Professionals'); if (Q[0][1].indexOf(a[0]) == 4) m.push('Theatre Group');
+      box.innerHTML = `<h3>Your Curated Initiatives Match</h3><div class="res">${[...new Set(m)].map(x => `<div><b>${x}</b><br><small class="mute">Matched to: ${a[0]} · ${a[2]}</small></div>`).join('')}</div><p class="kick">ACTIVE PEERS ONLINE NOW MATCHING YOUR PROFILE</p><div class="peers"><i>A</i><i style="animation-delay:.4s">R</i><i style="animation-delay:.8s">S</i></div><p class="mute">Connect casually with these modern student builders on WhatsApp to discuss upskilling or attend a weekend table together.</p><div class="row"><a class="btn" href="${WA}" target="_blank" rel="noopener">Connect on WhatsApp</a><button class="btn ghost" id="rq">Restart Quiz</button></div>`; $('#rq').onclick = () => { s = 0; a = []; show(); }; return; }
+    box.innerHTML = `<h3>${s + 1}. ${Q[s][0]}</h3><div class="opts">${Q[s][1].map(o => `<button class="opt">${o}</button>`).join('')}</div>`; $$('.opt').forEach(b => b.onclick = () => { a.push(b.textContent); s++; show(); }); }; show(); })();
+
+/* ---------- Speaker Booth: permission prompt + mic + live transcript + scoring ---------- */
+(() => { const topics = ['If you had to launch a startup with the peer sitting next to you, what would you co-create?', 'Is failure the best teacher? Defend your answer.', 'Social media: a bridge or a wall for youth?', 'Describe India in 2047 as its leader.', 'Sell me a pen made of ice.', 'Why do nervous people make great leaders?', 'Should college attendance be optional?'];
+  const STOP = new Set('the a an and or of to in on for with is are be you your what would if had that this it as at by from do how why'.split(' ')), FILL = /\b(um+|uh+|er+|ah+|hmm+|like|you know|basically|literally|actually)\b/gi;
+  const cv = $('#wave'), cx = cv.getContext('2d'), SR = window.SpeechRecognition || window.webkitSpeechRecognition; let ctxA, an, stream, rec, raf, tick, topic, left, text, interim, t0, loud, frames, running = false, allowed = false;
+  const setUI = on => { $('#startBtn').hidden = on; $('#stopBtn').hidden = !on; $('#dot').classList.toggle('on', on); $('#recTxt').textContent = on ? 'REC: SPEECH ANALYSIS LIVE' : 'Microphone Ready'; };
+  const ask = () => openM(`<h3>🎙️ Allow microphone access?</h3><p>The Speaker Booth needs your <b>microphone</b> to draw the live waveform and measure your pace and fluency${SR ? ', and your browser’s <b>speech recognition</b> to show a live transcript' : ''}.</p><p>Audio is analysed live in your browser and is never stored by this website. In Chrome and Edge, speech-to-text is processed by the browser vendor’s speech service. You can stop at any time.</p><div class="row"><button class="btn ghost" onclick="closeM()">Not now</button><button class="btn" id="allow">Allow &amp; Start</button></div>`);
+  document.addEventListener('click', e => { if (e.target.id === 'allow') { allowed = true; closeM(); begin(); } });
+  const draw = () => { const d = new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(d); cx.clearRect(0, 0, cv.width, cv.height); const n = 64, w = cv.width / n; let sum = 0, g = cx.createLinearGradient(0, cv.height, 0, 0); g.addColorStop(0, '#8b5cf6'); g.addColorStop(1, '#22d3ee'); cx.fillStyle = g;
+    for (let i = 0; i < n; i++) { const v = d[i * 2] / 255; sum += v; const h = Math.max(4, v * cv.height * .95); cx.fillRect(i * w + 2, (cv.height - h) / 2, w - 4, h); } frames++; if (sum / n > .06) loud++; raf = requestAnimationFrame(draw); };
+  const begin = async () => { try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { openM('<h3>🔇 Microphone blocked</h3><p>Allow microphone access using the lock icon in your browser’s address bar, then press Start again. Note: the mic only works on HTTPS or localhost.</p>'); return; }
+    ctxA = new (window.AudioContext || window.webkitAudioContext)(); an = ctxA.createAnalyser(); an.fftSize = 256; ctxA.createMediaStreamSource(stream).connect(an);
+    topic = topics[Math.floor(Math.random() * topics.length)]; $('#topic').textContent = topic; text = ''; interim = ''; loud = 0; frames = 0; left = 30; t0 = Date.now(); running = true; $('#diag').hidden = true; $('#secs').textContent = '30s';
+    $('#live').innerHTML = SR ? '🎙️ <b>LIVE SPEECH TRANSCRIPTION:</b> Listening for your speech... Start talking on your topic!' : '🎙️ Live transcription needs Chrome or Edge. Voice analysis still works.';
+    if (SR) { rec = new SR(); rec.continuous = true; rec.interimResults = true; rec.lang = 'en-IN'; rec.onresult = e => { interim = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) text += r[0].transcript + ' '; else interim += r[0].transcript; } $('#live').textContent = '🎙️ ' + (text + interim).slice(-220); }; rec.onend = () => { if (running) try { rec.start(); } catch {} }; try { rec.start(); } catch {} }
+    setUI(true); draw(); tick = setInterval(() => { left--; $('#secs').textContent = left + 's'; if (left <= 0) finish(); }, 1000); };
+  const finish = () => { if (!running) return; running = false; clearInterval(tick); cancelAnimationFrame(raf); try { rec && rec.stop(); } catch {} stream.getTracks().forEach(t => t.stop()); ctxA.close(); cx.clearRect(0, 0, cv.width, cv.height); setUI(false);
+    const full = (text + interim).trim(), words = full ? full.split(/\s+/).length : 0, mins = Math.max((Date.now() - t0) / 60000, .1), wpm = Math.round(words / mins), fills = (full.match(FILL) || []).length, voice = frames ? loud / frames : 0;
+    const key = topic.toLowerCase().replace(/[^a-z ]/g, '').split(' ').filter(w => w.length > 3 && !STOP.has(w)), low = full.toLowerCase(), hit = key.filter(k => low.includes(k.slice(0, 5))).length, silent = SR ? words === 0 : voice < .05;
+    const rel = silent ? 0 : Math.min(100, Math.round(25 + hit / Math.max(key.length, 1) * 55 + Math.min(words, 60) / 60 * 20)), pace = SR ? Math.max(0, 100 - Math.abs(wpm - 140) * .6) : 70, flu = silent ? 0 : Math.round(Math.max(0, Math.min(100, pace * .5 + voice * 100 * .3 + 20 - fills * 4)));
+    $('#d1').textContent = flu + '%'; $('#d2').textContent = silent ? '0% (Silent)' : rel + '%'; $('#d3').textContent = SR ? wpm : '–'; $('#d4').textContent = fills;
+    $('#cap').innerHTML = silent ? '⚠️ <b>NO SPEECH DETECTED.</b> We couldn’t hear you speak. Make sure your microphone isn’t muted and speak clearly, then click Try Again.' : (full ? '“' + full + '”' : 'Voice detected. Transcript unavailable in this browser.');
+    $('#share').href = 'https://wa.me/?text=' + encodeURIComponent(`I just took the InteractUp 30s Speaker Booth challenge! Fluency ${flu}%${SR ? ', ' + wpm + ' WPM' : ''}. Try it: https://www.interactup.in`); $('#diag').hidden = false; $('#diag').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  $('#startBtn').onclick = () => allowed ? begin() : ask(); $('#stopBtn').onclick = finish;
+  $('#again').onclick = () => { $('#diag').hidden = true; $('#live').innerHTML = '🎙️ <b>LIVE SPEECH TRANSCRIPTION:</b> Listening for your speech... Start talking on your topic!'; $('#secs').textContent = '30s'; }; })();
