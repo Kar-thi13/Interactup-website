@@ -34,7 +34,7 @@ const PORTAL = [['InteractUp WhatsApp Official', 'Main entry point to communicat
 /* ---------- Photos: drop files in /photos with these names; gradients are the fallback ---------- */
 function paint(el, file, i) {
   const [a, b] = HUES[i % HUES.length]; el.style.background = `linear-gradient(135deg,${a},${b})`;
-  const im = new Image(); im.onload = () => { el.style.background = `url(photos/${file}) center/cover`; el.classList.add('has'); }; im.src = 'photos/' + file;
+  const im = new Image(); im.onload = () => { el.style.background = `url(images/${file}) center/cover`; el.classList.add('has'); }; im.src = 'images/' + file;
 }
 const tile = (cls, c, t, e, d = '') => `<figure class="ph ${cls}" data-c="${c}"><span class="o"></span><em>${e}</em><figcaption><small>${c}</small>${t}${d ? `<p>${d}</p>` : ''}</figcaption></figure>`;
 
@@ -48,8 +48,8 @@ const feat = i => { const t = TRACKS[i]; $('#feat').innerHTML = `<span class="ch
 feat(0); $$('.trk').forEach(b => b.onclick = () => feat(+b.dataset.i));
 const IC = ['All Initiatives (13)', '🎙️ Soft Skills & Stage', '📊 Hard Skills & Careers', '🚀 Execution & Startups', '🤍 Wellness & Global'];
 $('#initFilters').innerHTML = IC.map((c, i) => `<button class="fb ${i ? '' : 'on'}">${c}</button>`).join('');
-$('#initGrid').innerHTML = INITS.map((n, i) => `<article class="icard tilt" data-c="${n[3]}"><div class="iph"><div style="background-image:url(photos/${n[4]}.jpg)"></div><span>${n[0]} ${BADGE[i]}</span></div><div class="ib"><h3>${n[1]}</h3><p>${n[2]}</p></div></article>`).join('');
-const RIB = [...INITS.map(n => n[4]), 'inspiretalk', 'connect', 'theatre'].map(f => `<img src="photos/${f}.jpg" alt="" loading="lazy">`); $('#r1').innerHTML = RIB.concat(RIB).join(''); $('#r2').innerHTML = RIB.slice().reverse().concat(RIB.slice().reverse()).join('');
+$('#initGrid').innerHTML = INITS.map((n, i) => `<article class="icard tilt" data-c="${n[3]}"><div class="iph"><div style="background-image:url(images/${n[4]}.jpg)"></div><span>${n[0]} ${BADGE[i]}</span></div><div class="ib"><h3>${n[1]}</h3><p>${n[2]}</p></div></article>`).join('');
+const RIB = [...INITS.map(n => n[4]), 'inspiretalk', 'connect', 'theatre'].map(f => `<img src="images/${f}.jpg" alt="" loading="lazy">`); $('#r1').innerHTML = RIB.concat(RIB).join(''); $('#r2').innerHTML = RIB.slice().reverse().concat(RIB.slice().reverse()).join('');
 $$('#initFilters .fb').forEach((b, k) => b.onclick = () => { $$('#initFilters .fb').forEach(x => x.classList.remove('on')); b.classList.add('on'); $$('#initGrid .icard').forEach(p => p.classList.toggle('hide', k > 0 && !b.textContent.includes(p.dataset.c))); });
 let ci = 0; const car = () => { const b = BEN[ci]; $('#carBody').innerHTML = `<h4>${b[0].toUpperCase()}</h4><h3>${b[1]}</h3><p class="mute">${b[2]}</p>`; $('#cCount').textContent = `${ci + 1} / ${BEN.length}`; };
 $('#cPrev').onclick = () => { ci = (ci + BEN.length - 1) % BEN.length; car(); }; $('#cNext').onclick = () => { ci = (ci + 1) % BEN.length; car(); }; car(); setInterval(() => { ci = (ci + 1) % BEN.length; car(); }, 7000);
